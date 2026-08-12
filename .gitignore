@@ -1,0 +1,17 @@
+# Allowlist. Everything is ignored unless named below, so the personal data this
+# project is developed against — My Clippings.txt, exported annotation files,
+# books — cannot be committed by accident.
+*
+
+!/.gitignore
+!*/
+
+!*.ts
+!*.js
+!*.md
+!/deno.json
+!/deno.lock
+!/LICENSE
+!/Makefile
+!/vendor/foliate-js/LICENSE
+!/vendor/foliate-js/UPSTREAM

@@ -1,0 +1,9 @@
+https://github.com/johnfactotum/foliate-js
+399248a67a8862ffb5e6463a33f9d52b317ca2eb
+
+mobi.js and epubcfi.js are copied verbatim. Keep them that way: every local
+adaptation belongs in src/dom.ts, so re-vendoring stays a plain file copy.
+
+After re-vendoring, run the golden-CFI test (test/cfi_golden_test.ts). It is the
+only thing that can tell you whether the new code still agrees with the CFIs
+Foliate has already written.
