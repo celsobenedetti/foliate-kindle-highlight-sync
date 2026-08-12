@@ -72,6 +72,5 @@ notes are recognised and reported, not converted. Clipping dates are read as Eng
 ## References
 
 - https://docs.fileformat.com/ebook/azw3/
-- `~/local/foliate` local clone of foliate
 - [foliate maintainer on the technical limitations](https://github.com/johnfactotum/foliate/issues/259#issuecomment-609331318)
 - [W3C EPUB Canonical Fragment Identifiers 1.1](https://w3c.github.io/epub-specs/epub33/epubcfi/)

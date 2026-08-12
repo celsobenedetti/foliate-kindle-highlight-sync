@@ -1,27 +1,27 @@
 {
-    "name": "@celso/k2f",
-    "version": "0.1.0",
-    "exports": "./src/main.ts",
-    "tasks": {
-        "k2f": "deno run --allow-read --allow-write src/main.ts",
-        "test": "deno test --allow-read --allow-env",
-        "check": "deno check src/ test/",
-        "lint": "deno lint"
-    },
-    "imports": {
-        "@std/assert": "jsr:@std/assert@^1.0.14",
-        "@std/cli": "jsr:@std/cli@^1.0.22",
-        "linkedom": "npm:linkedom@0.18.12"
-    },
-    "fmt": {
-        "indentWidth": 4,
-        "singleQuote": true,
-        "semiColons": false,
-        "lineWidth": 100,
-        "proseWrap": "preserve",
-        "exclude": ["vendor/"]
-    },
-    "lint": {
-        "exclude": ["vendor/"]
-    }
+  "name": "@celso/k2f",
+  "version": "0.1.0",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "k2f": "deno run --allow-read --allow-write src/main.ts",
+    "test": "deno test --allow-read --allow-env",
+    "check": "deno check src/ test/",
+    "lint": "deno lint"
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.14",
+    "@std/cli": "jsr:@std/cli@^1.0.22",
+    "linkedom": "npm:linkedom@0.18.12"
+  },
+  "fmt": {
+    "indentWidth": 4,
+    "singleQuote": true,
+    "semiColons": false,
+    "lineWidth": 100,
+    "proseWrap": "preserve",
+    "exclude": ["vendor/"]
+  },
+  "lint": {
+    "exclude": ["vendor/"]
+  }
 }
