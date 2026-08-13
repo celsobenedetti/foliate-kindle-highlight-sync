@@ -9,6 +9,7 @@ import { normalize } from './text.ts'
 const USAGE = `usage: k2f --clippings <My Clippings.txt> --book <book.azw3> [options]
 
   --clippings <path>  the Kindle clippings file
+                      (default: $CLIPPINGS_FILE)
   --book <path>       the AZW3 the highlights were taken from
   --out <path>        where to write; "-" for stdout
                       (default: ./Annotations for "<title>".json)
@@ -40,6 +41,17 @@ function selectClippings(
     )
 }
 
+/** Names the Clippings File when `--clippings` is not given. */
+export const CLIPPINGS_ENV = 'CLIPPINGS_FILE'
+
+/**
+ * The Clippings File to read. The same file serves every book on the device, so
+ * it is worth setting once in a shell profile rather than passing every time.
+ */
+export function clippingsPath(flag: string | undefined): string | undefined {
+    return flag || Deno.env.get(CLIPPINGS_ENV) || undefined
+}
+
 /** Foliate's own naming convention for an exported annotation file. */
 function defaultOutPath(title: string): string {
     return `./Annotations for “${title.replace(/[/\\]/g, '-')}”.json`
@@ -68,16 +80,19 @@ async function main(argv: string[]): Promise<Status> {
         console.log(USAGE)
         return Status.Ok
     }
-    if (!args.clippings || !args.book) {
-        if (args.clippings || args.book) {
-            console.error('k2f: --clippings and --book are both required\n')
+    const clippingsFile = clippingsPath(args.clippings)
+    if (!clippingsFile || !args.book) {
+        if (clippingsFile || args.book) {
+            console.error(
+                `k2f: --book is required, and --clippings unless $${CLIPPINGS_ENV} is set\n`,
+            )
         }
         console.error(USAGE)
         return Status.Failed
     }
 
     const book = await openBook(args.book)
-    const clippings = parseClippings(await Deno.readTextFile(args.clippings))
+    const clippings = parseClippings(await Deno.readTextFile(clippingsFile))
     const titles = args.title as string[]
     const mine = selectClippings(clippings, book.metadata.title, titles)
 

@@ -4,17 +4,29 @@ Turns the highlights a Kindle records in `My Clippings.txt` into an annotation f
 [Foliate](https://johnfactotum.github.io/foliate/) can import for the same book in AZW3 form.
 
 ```
-deno task k2f --clippings "My Clippings.txt" --book some-book.azw3
+make build          # installs k2f into ~/.local/bin
+k2f --clippings "My Clippings.txt" --book some-book.azw3
 ```
 
 That writes `./Annotations for “<title>”.json`. Open the book in Foliate and load it through
 **Import Annotations…**.
 
+`make build` installs a small launcher that runs this checkout through Deno, so Deno must be
+installed and this directory has to stay where it is. Without installing anything:
+`deno task k2f --clippings … --book …`.
+
+One clippings file covers every book on the device, so it is usually worth naming it once:
+
+```
+export CLIPPINGS_FILE="$HOME/Documents/My Clippings.txt"
+k2f --book some-book.azw3
+```
+
 ## Options
 
 | Flag                 | Meaning                                                                                        |
 | -------------------- | ---------------------------------------------------------------------------------------------- |
-| `--clippings <path>` | the Kindle clippings file                                                                      |
+| `--clippings <path>` | the Kindle clippings file; defaults to `$CLIPPINGS_FILE`                                       |
 | `--book <path>`      | the AZW3 the highlights were taken from                                                        |
 | `--out <path>`       | where to write; `-` for stdout                                                                 |
 | `--title <string>`   | take clippings under this title instead of the book's own; repeatable, for re-registered books |
@@ -46,9 +58,11 @@ Two things are worth knowing before trusting the output:
 ## Development
 
 ```
-deno task check    # type-check
-deno task test     # unit tests
-deno task lint
+make check    # type-check
+make test     # unit tests
+make lint
+make fmt
+make clean    # uninstall k2f
 ```
 
 The unit tests build their sections from markup, so they need no book. The golden test — the one
@@ -58,7 +72,7 @@ and skips without it:
 ```
 K2F_GOLDEN_BOOK=/path/to/book.azw3 \
 K2F_GOLDEN_ANNOTATIONS=~/.local/share/com.github.johnfactotum.Foliate/<id>.json \
-deno task test
+make test
 ```
 
 Run it after touching `src/cfi.ts`, after upgrading `linkedom`, and after re-vendoring. Nothing else
